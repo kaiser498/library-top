@@ -154,7 +154,7 @@ td:nth-child(3) {
   position: relative;
 }
 
-.dialog-book-add {
+.book-add-dialog {
   position: absolute;
   top: 1rem;
   right: 15vw;
