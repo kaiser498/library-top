@@ -97,6 +97,7 @@ td {
 table {
   width: 70vw;
   margin: 3rem auto 0;
+  table-layout: fixed;
 }
 
 table caption {
