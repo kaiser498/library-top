@@ -143,3 +143,13 @@ td {
   letter-spacing: 0.1rem;
   font-size: 1.1rem;
 }
+
+.collection-table {
+  position: relative;
+}
+
+.dialog-book-add {
+  position: absolute;
+  top: 1rem;
+  right: 15vw;
+}
