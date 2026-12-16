@@ -15,17 +15,17 @@
       <h1>Book Library</h1>
     </header>
     <main>
-      <section>
+      <section class="colection-table">
         <table>
           <caption>
             My collection
           </caption>
           <colgroup>
-            <col class="serial-num-col">
-            <col class="title-col">
-            <col class="author-col">
-            <col class="pages-col">
-            <col class="status-col">
+            <col class="serial-num-col" />
+            <col class="title-col" />
+            <col class="author-col" />
+            <col class="pages-col" />
+            <col class="status-col" />
           </colgroup>
           <thead>
             <tr>
@@ -46,6 +46,12 @@
             </tr>
           </tbody>
         </table>
+      </section>
+      <section class="dialog-book-add">
+        <button command="show-modal" commandfor="book-add" type="button">
+          Add Book
+        </button>
+        
       </section>
     </main>
     <footer>
