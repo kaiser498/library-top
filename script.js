@@ -11,7 +11,22 @@ pageCountInput.addEventListener("input", () => {
   pageCountInput.setCustomValidity("");
 });
 
-const myLibrary = [];
+const myLibrary = [
+  {
+    title: "Common Sense",
+    author: "Thomas Paine",
+    pages: "128 pages",
+    readStatus: "Read",
+    uniqueId: "f4a39805-3f9e-4fc1-9795-0367d3cfddff",
+  },
+  {
+    title: "Harry Potter and the Sorcerer's Stone",
+    author: "J. K. Rowling",
+    pages: "309 pages",
+    readStatus: "Not Read",
+    uniqueId: "01ca4bd3-b6f5-4b71-a9d2-80bbfd11506e",
+  },
+];
 
 function Book(title, author, pages, readStatus, uniqueId) {
   this.title = title;
@@ -94,6 +109,9 @@ function updateTable() {
       tDataStatus,
     );
 
-    table.append(tableRow);
+    tBody.append(tableRow);
+    table.append(tBody);
   });
 }
+
+updateTable();
