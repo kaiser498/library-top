@@ -13,15 +13,16 @@ pageCountInput.addEventListener("input", () => {
 
 const myLibrary = [];
 
-function Book(title, author, pages, readStatus) {
+function Book(title, author, pages, readStatus, uniqueId) {
   this.title = title;
   this.author = author;
   this.pages = pages;
   this.readStatus = readStatus;
+  this.uniqueId = uniqueId;
 }
 
-function addBookToLibrary(title, author, pages, readStatus) {
-  let newBook = new Book(title, author, pages, readStatus);
+function addBookToLibrary(title, author, pages, readStatus, uniqueId) {
+  let newBook = new Book(title, author, pages, readStatus, uniqueId);
   myLibrary.push(newBook);
 }
 
@@ -37,6 +38,8 @@ form.addEventListener("submit", (event) => {
   const bookReadStatusBtn = document.querySelector(
     "input[type='radio']:checked",
   );
+  const uniqueId = crypto.randomUUID();
+
   const bookReadStatusNoBtn = document.querySelector(
     "input[type='radio'][value='not-read']",
   );
@@ -54,6 +57,7 @@ form.addEventListener("submit", (event) => {
     bookAuthor.value,
     `${bookPage.value} pages`,
     bookReadStatus,
+    uniqueId,
   );
 
   dialog.close();
