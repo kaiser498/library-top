@@ -145,6 +145,11 @@ td {
   font-size: 1.1rem;
 }
 
+td:nth-child(2),
+td:nth-child(3) {
+  padding: 0 1rem;
+}
+
 .collection-table {
   position: relative;
 }
