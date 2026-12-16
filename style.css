@@ -77,15 +77,16 @@ main {
 h1,
 footer p {
   color: var(--black-clr);
-  letter-spacing: 0.1rem;
 }
 
 h1 {
   font-size: 2.5rem;
+  letter-spacing: 0.2rem;
 }
 
 footer p {
   font-size: 1.2rem;
+  word-spacing: 0.1rem;
 }
 
 table,
@@ -94,6 +95,8 @@ td {
   border: 0.2rem solid var(--table-border-clr);
   border-collapse: collapse;
   color: var(--table-content-cl);
+  font-weight: 900;
+  line-height: 2rem;
 }
 
 table {
@@ -125,10 +128,20 @@ table tr > :nth-child(5) {
 }
 
 .author-col {
-  width: 34%;
+  width: 32%;
 }
 
 .pages-col,
 .status-col {
-  width: 10%;
+  width: 11%;
+}
+
+th {
+  letter-spacing: 0.2rem;
+  font-size: 1.4rem;
+}
+
+td {
+  letter-spacing: 0.1rem;
+  font-size: 1.1rem;
 }
