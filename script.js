@@ -28,6 +28,8 @@ function addBookToLibrary(title, author, pages, readStatus, uniqueId) {
 
 const form = document.querySelector("form");
 const dialog = document.querySelector("dialog");
+const table = document.querySelector("table");
+const tBody = document.querySelector("tbody");
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -60,9 +62,38 @@ form.addEventListener("submit", (event) => {
     uniqueId,
   );
 
+  updateTable();
+
   dialog.close();
   bookTitle.value = "";
   bookAuthor.value = "";
   bookPage.value = "";
   bookReadStatusNoBtn.checked = true;
 });
+
+function updateTable() {
+  tBody.replaceChildren();
+  myLibrary.forEach((book) => {
+    const tableRow = document.createElement("tr");
+    const tDataSN = document.createElement("td");
+    const tDataTitle = document.createElement("td");
+    const tDataAuthor = document.createElement("td");
+    const tDataPages = document.createElement("td");
+    const tDataStatus = document.createElement("td");
+    tDataSN.textContent = table.rows.length;
+    tDataTitle.textContent = book["title"];
+    tDataAuthor.textContent = book["author"];
+    tDataPages.textContent = book["pages"];
+    tDataStatus.textContent = book["readStatus"];
+
+    tableRow.append(
+      tDataSN,
+      tDataTitle,
+      tDataAuthor,
+      tDataPages,
+      tDataStatus,
+    );
+
+    table.append(tableRow);
+  });
+}
