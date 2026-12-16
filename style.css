@@ -1,0 +1,17 @@
+/* Font: Aiko Matcha by Khurasan™ (https://khurasanstudio.com/)*/
+@font-face {
+  font-family: "Aiko Matcha";
+  src: url(./fonts/AikoMatcha.woff2) format(woff2);
+  font-weight: 400;
+  font-size: normal;
+  font-display: swap;
+}
+
+/* Font: Frigg Café by Arnaud Wilbrod / Frigg Digital (https://friggcafe.com) — Licensed under SIL OFL 1.1 */
+@font-face {
+  font-family: "Frigg Café";
+  src: url("./fonts/frigg_cafe/FriggCafe-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
