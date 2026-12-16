@@ -35,9 +35,10 @@
     "Helvetica Neue", sans-serif;
   --header-footer-bg-clr: oklch(0.9858 0.0085 84.57);
   --main-bg-clr: oklch(0.8992 0.0273 95.36);
-  --black-clr: oklch(0 0 0);
   --table-border-clr: oklch(53.006% 0.05491 115.836);
   --table-content-cl: oklch(35.499% 0.07153 37.677);
+  --black-clr: oklch(0 0 0);
+  --white-clr: oklch(1 0 0);
 }
 
 html {
@@ -152,4 +153,23 @@ td {
   position: absolute;
   top: 1rem;
   right: 15vw;
+}
+
+.book-add-btn {
+  appearance: none;
+  border: 0.1rem solid var(--table-border-clr);
+  padding: 0.2rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  background-color: oklch(0.639 0.1996 142.79 / 40%);
+  color: var(--white-clr);
+  font-weight: 900;
+}
+
+.book-add-btn:hover {
+  background-color: oklch(0.639 0.1996 142.79 / 60%);
+}
+
+.book-add-btn:active {
+  background-color: oklch(0.639 0.1996 142.79 / 80%);
 }
