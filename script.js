@@ -24,3 +24,41 @@ function addBookToLibrary(title, author, pages, readStatus) {
   let newBook = new Book(title, author, pages, readStatus);
   myLibrary.push(newBook);
 }
+
+const form = document.querySelector("form");
+const dialog = document.querySelector("dialog");
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const bookTitle = document.querySelector("#book-title");
+  const bookAuthor = document.querySelector("#book-author");
+  const bookPage = document.querySelector("#book-page-count");
+  const bookReadStatusBtn = document.querySelector(
+    "input[type='radio']:checked",
+  );
+  const bookReadStatusNoBtn = document.querySelector(
+    "input[type='radio'][value='not-read']",
+  );
+
+  let bookReadStatus = "";
+
+  if (bookReadStatusBtn.value == "read") {
+    bookReadStatus = "Read";
+  } else if (bookReadStatusBtn.value == "not-read") {
+    bookReadStatus = "Not Read";
+  }
+
+  addBookToLibrary(
+    bookTitle.value,
+    bookAuthor.value,
+    `${bookPage.value} pages`,
+    bookReadStatus,
+  );
+
+  dialog.close();
+  bookTitle.value = "";
+  bookAuthor.value = "";
+  bookPage.value = "";
+  bookReadStatusNoBtn.checked = true;
+});
