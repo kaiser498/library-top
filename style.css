@@ -36,6 +36,7 @@
   --header-footer-bg-clr: oklch(0.9858 0.0085 84.57);
   --main-bg-clr: oklch(0.8992 0.0273 95.36);
   --black-clr: oklch(0 0 0);
+  --table-border-clr: oklch(0.591738 0.201353 142.4953);
 }
 
 html {
@@ -85,3 +86,16 @@ h1 {
 footer p {
   font-size: 1.2rem;
 }
+
+table,
+th,
+td {
+  border: 0.2rem solid var(--table-border-clr);
+  border-collapse: collapse;
+}
+
+table {
+  width: 70vw;
+  margin: 3rem auto 0;
+}
+
