@@ -51,7 +51,55 @@
         <button command="show-modal" commandfor="book-add" type="button">
           Add Book
         </button>
-        
+        <dialog id="book-add">
+          <form action="#" method="get">
+            <div>
+              <label for="book-title">Title</label>
+              <input
+                type="text"
+                name="book_title"
+                id="book-title"
+                required
+              />
+            </div>
+            <div>
+              <label for="book-author">Author</label>
+              <input type="text" name="book_author" id="book-author" />
+            </div>
+            <label for="book-page-count">Pages</label>
+            <input
+              type="text"
+              name="book_page_count"
+              id="book-page-count"
+              inputmode="numeric"
+              pattern="[0-9]*"
+            />
+            <fieldset>
+              <legend>Have you read it?</legend>
+              <label for="book-read-yes">Yes.</label>
+              <input
+                type="radio"
+                name="book_read_status"
+                id="book-read-yes"
+                value="read"
+              />
+              <label for="book-read-no">No.</label>
+              <input
+                type="radio"
+                name="book_read_status"
+                id="book-read-no"
+                value="not-read"
+                checked
+              />
+            </fieldset>
+            <div>
+              <button type="submit">Add</button>
+              <button type="button" commandfor="book-add" command="close">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </dialog>
       </section>
     </main>
     <footer>
