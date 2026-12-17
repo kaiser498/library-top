@@ -109,6 +109,12 @@ function updateTable() {
       tDataStatus,
     );
 
+    if (tDataStatus.textContent == "Read") {
+      tableRow.classList.toggle("book-read-row");
+    } else if (tDataStatus.textContent == "Not Read") {
+      tableRow.classList.toggle("book-not-read-row");
+    }
+    
     tBody.append(tableRow);
     table.append(tBody);
   });
