@@ -114,6 +114,8 @@ function updateTable() {
     } else if (tDataStatus.textContent == "Not Read") {
       tableRow.classList.toggle("book-not-read-row");
     }
+
+    tableRow.id = book.uniqueId;
     
     tBody.append(tableRow);
     table.append(tBody);
