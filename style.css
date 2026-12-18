@@ -264,6 +264,11 @@ td:nth-child(3) {
   gap: 2rem;
 }
 
+fieldset > div {
+  display: flex;
+  align-items: center;
+}
+
 fieldset > div > input {
   margin-right: 0.5rem;
 }
@@ -276,3 +281,4 @@ input[type="radio"] {
   border: 0.1rem solid var(--table-border-clr);
   color: var(--white-clr);
 }
+
