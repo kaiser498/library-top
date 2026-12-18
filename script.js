@@ -31,12 +31,12 @@ function addBookToLibrary(title, author, pages, readStatus, uniqueId) {
   myLibrary.push(newBook);
 }
 
-const form = document.querySelector("form");
+const addBookForm = document.querySelector(".add-book-form");
 const dialog = document.querySelector("dialog");
 const table = document.querySelector("table");
 const tBody = document.querySelector("tbody");
 
-form.addEventListener("submit", (event) => {
+addBookForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
   const bookTitle = document.querySelector("#book-title");
