@@ -157,6 +157,7 @@ td:nth-child(3) {
 
 .collection-table {
   position: relative;
+  margin-bottom: 3rem;
 }
 
 .book-add-dialog {
@@ -345,4 +346,12 @@ input[type="radio"]:checked::before {
 
 .add-book-form-button button:last-child:active {
   outline: 0.1rem solid var(--table-border-clr);
+}
+
+#book-add > p {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 2rem;
+  font-size: 1.2rem;
+  font-weight: 600;
 }
