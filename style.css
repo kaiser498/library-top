@@ -41,6 +41,9 @@
   --white-clr: oklch(1 0 0);
   --true-green-clr: oklch(0.639 0.1996 142.79);
   --mocha-clr: oklch(0.6651 0.0706 60.94);
+  --green-grey-clr: oklch(0.5671 0.0504 131.26);
+  --rust-red-clr: oklch(0.5459 0.179 35.48);
+  --dark-teal-clr: oklch(0.3199 0.0504 186.87);
 }
 
 html {
@@ -194,4 +197,27 @@ td:nth-child(3) {
 
 .book-not-read-row {
   background-color: oklch(from var(--mocha-clr) l c h / 10%);
+}
+
+.book-read-button,
+.book-not-read-button {
+  padding: 0.1rem 0.5rem 0;
+  font-size: 1rem;
+  border: none;
+  outline: none;
+  border-radius: 0.5rem;
+  color: var(--dark-teal-clr);
+}
+
+.book-read-button {
+  background-color: oklch(from var(--green-grey-clr) l c h / 50%);
+}
+
+.book-not-read-button {
+  background-color: oklch(from var(--rust-red-clr) l c h/ 50%);
+}
+
+.book-read-button:hover,
+.book-not-read-button:hover {
+  cursor: pointer;
 }
