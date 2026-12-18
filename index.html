@@ -48,8 +48,8 @@
             Add Book
           </button>
           <dialog id="book-add">
-            <form action="#" method="get">
-              <div>
+            <form action="#" method="get" class="add-book-form">
+              <div class="input-title-section">
                 <label for="book-title">Title *</label>
                 <input
                   type="text"
@@ -58,11 +58,11 @@
                   required
                 />
               </div>
-              <div>
+              <div class="input-author-section">
                 <label for="book-author">Author</label>
                 <input type="text" name="book_author" id="book-author" />
               </div>
-              <div>
+              <div class="input-page-section">
                 <label for="book-page-count">Pages</label>
                 <input
                   type="text"
@@ -90,7 +90,7 @@
                   checked
                 />
               </fieldset>
-              <div>
+              <div class="add-book-form-button">
                 <button type="submit">Add</button>
                 <button
                   type="button"
