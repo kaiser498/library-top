@@ -282,3 +282,18 @@ input[type="radio"] {
   color: var(--white-clr);
 }
 
+input[type="radio"][value="read"]:hover {
+  background-color: oklch(from var(--true-green-clr) l c h / 50%);
+}
+
+input[type="radio"][value="not-read"]:hover {
+  background-color: oklch(from var(--rust-red-clr) l c h / 50%);
+}
+
+input[type="radio"][value="read"]:checked {
+  background-color: oklch(from var(--true-green-clr) l c h / 80%);
+}
+
+input[type="radio"][value="not-read"]:checked {
+  background-color: oklch(from var(--rust-red-clr) l c h / 80%);
+}
