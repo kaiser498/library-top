@@ -95,11 +95,17 @@ function updateTable() {
     const tDataAuthor = document.createElement("td");
     const tDataPages = document.createElement("td");
     const tDataStatus = document.createElement("td");
+
+    const toggleReadStatus = document.createElement("button");
+    toggleReadStatus.setAttribute("type", "button");
+
     tDataSN.textContent = table.rows.length;
     tDataTitle.textContent = book["title"];
     tDataAuthor.textContent = book["author"];
     tDataPages.textContent = book["pages"];
-    tDataStatus.textContent = book["readStatus"];
+    toggleReadStatus.textContent = book["readStatus"];
+
+    tDataStatus.append(toggleReadStatus);
 
     tableRow.append(
       tDataSN,
@@ -116,10 +122,13 @@ function updateTable() {
     }
 
     tableRow.id = book.uniqueId;
-    
+
     tBody.append(tableRow);
     table.append(tBody);
   });
 }
 
 updateTable();
+
+// myLibrary.findIndex(book=> book.uniqueId == "fafe678c-a58c-4d99-967b-5e8c7ed77680") it gets obj index from array that matches uniqueId
+// myLibrary.splice(myLibrary.findIndex(book=> book.uniqueId == "fafe678c-a58c-4d99-967b-5e8c7ed77680"),1) removes obj from given index from array
