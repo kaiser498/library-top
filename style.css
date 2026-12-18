@@ -304,3 +304,20 @@ input[type="radio"]:checked::before {
   position: relative;
   top: -0.2rem;
 }
+
+.add-book-form > div:last-child {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  padding: 0 1rem;
+}
+
+.add-book-form > div:last-child > * {
+  flex-grow: 1;
+  border-radius: 1rem;
+  padding: 0.2rem 0;
+  outline: none;
+  border: none;
+  color: var(--white-clr);
+  font-weight: 800;
+}
