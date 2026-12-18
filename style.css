@@ -297,3 +297,10 @@ input[type="radio"][value="read"]:checked {
 input[type="radio"][value="not-read"]:checked {
   background-color: oklch(from var(--rust-red-clr) l c h / 80%);
 }
+
+input[type="radio"]:checked::before {
+  content: "\2714";
+  font-size: 1.2rem;
+  position: relative;
+  top: -0.2rem;
+}
