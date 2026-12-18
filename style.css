@@ -223,14 +223,18 @@ td:nth-child(3) {
   cursor: pointer;
 }
 
-#book-add {
+#book-add,
+#book-del {
   position: fixed;
   inset: 0;
   margin: auto;
+  border-radius: 1rem;
+}
+
+#book-add {
   width: 30vw;
   height: 60vh;
   background-color: oklch(78.014% 0.05957 88.573);
-  border-radius: 1rem;
 }
 
 .add-book-form {
@@ -256,7 +260,8 @@ td:nth-child(3) {
   color: var(--table-content-clr);
 }
 
-.add-book-form fieldset {
+.add-book-form fieldset,
+#book-del fieldset {
   outline: none;
   border: none;
   margin: 1rem 0;
