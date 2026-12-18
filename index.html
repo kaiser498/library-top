@@ -104,6 +104,24 @@
           </form>
           <p>(* are required.)</p>
         </dialog>
+        <div class="book-delete-dialog">
+          <button
+            type="button"
+            command="show-modal"
+            commandfor="book-del"
+            class="book-del-btn"
+          >
+            Del
+          </button>
+        </div>
+        <dialog id="book-del">
+          <p>Delete</p>
+          <p>Are you sure you want to delete?</p>
+          <button type="button" command="close" commandfor="book-del">
+            Cancel
+          </button>
+          <button type="button">Delete</button>
+        </dialog>
       </section>
     </main>
     <footer>
