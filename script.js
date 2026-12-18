@@ -98,6 +98,7 @@ function updateTable() {
 
     const toggleReadStatus = document.createElement("button");
     toggleReadStatus.setAttribute("type", "button");
+    // toggleReadStatus.setAttribute("id")
 
     tDataSN.textContent = table.rows.length;
     tDataTitle.textContent = book["title"];
@@ -120,8 +121,6 @@ function updateTable() {
     } else if (tDataStatus.textContent == "Not Read") {
       tableRow.classList.toggle("book-not-read-row");
     }
-
-    tableRow.id = book.uniqueId;
 
     tBody.append(tableRow);
     table.append(tBody);
