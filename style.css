@@ -221,3 +221,18 @@ td:nth-child(3) {
 .book-not-read-button:hover {
   cursor: pointer;
 }
+
+#book-add {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 30vw;
+  height: 60vh;
+  background-color: oklch(78.014% 0.05957 88.573 / 70%);
+  border-radius: 1rem;
+}
+
+#book-add[open] {
+  display: flex;
+  justify-content: center;
+}
