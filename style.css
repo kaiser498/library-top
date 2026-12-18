@@ -237,6 +237,24 @@ td:nth-child(3) {
   background-color: oklch(78.014% 0.05957 88.573);
 }
 
+#book-del {
+  padding: 1rem;
+}
+
+#book-del > p:first-of-type {
+  font-size: 1.5rem;
+  color: var(--table-content-clr);
+  font-weight: 600;
+}
+
+#book-del > p:last-of-type {
+  font-size: 1.3rem;
+  border-top: 0.1rem solid var(--table-border-clr);
+  border-bottom: 0.1rem solid var(--table-border-clr);
+  padding: 0.5rem 0;
+  margin: 1rem 0;
+}
+
 .add-book-form {
   padding: 2rem;
 }
