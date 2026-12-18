@@ -305,14 +305,15 @@ input[type="radio"]:checked::before {
   top: -0.2rem;
 }
 
-.add-book-form > div:last-child {
+.add-book-form-button {
   display: flex;
   flex-direction: row;
   gap: 2rem;
   padding: 0 1rem;
+  margin-top: 2rem;
 }
 
-.add-book-form > div:last-child > * {
+.add-book-form-button > * {
   flex-grow: 1;
   border-radius: 1rem;
   padding: 0.2rem 0;
@@ -320,4 +321,28 @@ input[type="radio"]:checked::before {
   border: none;
   color: var(--white-clr);
   font-weight: 800;
+}
+
+.add-book-form-button button:first-child {
+  background-color: var(--true-green-clr);
+}
+
+.add-book-form-button button:last-child {
+  background-color: var(--rust-red-clr);
+}
+
+.add-book-form-button button:first-child:hover {
+  background-color: oklch(from var(--true-green-clr) l c h / 50%);
+}
+
+.add-book-form-button button:last-child:hover {
+  background-color: oklch(from var(--rust-red-clr) l c h / 80%);
+}
+
+.add-book-form-button button:first-child:active {
+  outline: 0.1rem solid var(--table-border-clr);
+}
+
+.add-book-form-button button:last-child:active {
+  outline: 0.1rem solid var(--table-border-clr);
 }
