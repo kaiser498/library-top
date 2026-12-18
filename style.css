@@ -236,4 +236,13 @@ td:nth-child(3) {
   padding: 2rem;
 }
 
+.input-section > input {
+  outline: none;
+  border: none;
+  background-color: var(--white-clr);
+  border-radius: 0.3rem;
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 0.9rem;
+}
 
