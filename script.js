@@ -98,7 +98,8 @@ function updateTable() {
 
     const toggleReadStatus = document.createElement("button");
     toggleReadStatus.setAttribute("type", "button");
-    // toggleReadStatus.setAttribute("id")
+    toggleReadStatus.id = book.uniqueId;
+    toggleReadStatus.classList.toggle("read-status-button");
 
     tDataSN.textContent = table.rows.length;
     tDataTitle.textContent = book["title"];
@@ -134,5 +135,17 @@ updateTable();
 
 Book.prototype.changeReadStatus = function () {
   this.readStatus = "Read" ? "Not Read" : "Read";
+  return this.readStatus;
 };
 
+const readStatusBtns = document.querySelectorAll(".read-status-button");
+
+readStatusBtns.forEach((readStatusBtn) => {
+  readStatusBtn.addEventListener("click", () => {
+    const getUniqueId = readStatusBtn.id;
+    const indexToChange = myLibrary.findIndex(
+      (book) => book.uniqueId == getUniqueId,
+    );
+    myLibrary[indexToChange].changeReadStatus;
+  });
+});
