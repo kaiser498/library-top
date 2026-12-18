@@ -78,6 +78,7 @@ form.addEventListener("submit", (event) => {
 
 function updateTable() {
   tBody.replaceChildren();
+
   myLibrary.forEach((book) => {
     const tableRow = document.createElement("tr");
     const tDataSN = document.createElement("td");
@@ -86,18 +87,18 @@ function updateTable() {
     const tDataPages = document.createElement("td");
     const tDataStatus = document.createElement("td");
 
-    const toggleReadStatus = document.createElement("button");
-    toggleReadStatus.setAttribute("type", "button");
-    toggleReadStatus.id = book.uniqueId;
-    toggleReadStatus.classList.toggle("read-status-button");
+    const toggleReadStatusBtn = document.createElement("button");
+    toggleReadStatusBtn.setAttribute("type", "button");
+    toggleReadStatusBtn.id = book.uniqueId;
+    toggleReadStatusBtn.classList.toggle("read-status-button");
 
     tDataSN.textContent = table.rows.length;
     tDataTitle.textContent = book["title"];
     tDataAuthor.textContent = book["author"];
     tDataPages.textContent = book["pages"];
-    toggleReadStatus.textContent = book["readStatus"];
+    toggleReadStatusBtn.textContent = book["readStatus"];
 
-    tDataStatus.append(toggleReadStatus);
+    tDataStatus.append(toggleReadStatusBtn);
 
     tableRow.append(
       tDataSN,
@@ -109,12 +110,26 @@ function updateTable() {
 
     if (tDataStatus.textContent == "Read") {
       tableRow.classList.toggle("book-read-row");
+      toggleReadStatusBtn.classList.toggle("book-read-button");
     } else if (tDataStatus.textContent == "Not Read") {
       tableRow.classList.toggle("book-not-read-row");
+      toggleReadStatusBtn.classList.toggle("book-not-read-button");
     }
 
     tBody.append(tableRow);
     table.append(tBody);
+  });
+
+  const readStatusBtns = document.querySelectorAll(".read-status-button");
+  readStatusBtns.forEach((readStatusBtn) => {
+    readStatusBtn.addEventListener("click", () => {
+      const getUniqueId = readStatusBtn.id;
+      const indexToChange = myLibrary.findIndex(
+        (book) => book.uniqueId == getUniqueId,
+      );
+      myLibrary[indexToChange].changeReadStatus();
+      updateTable();
+    });
   });
 }
 
