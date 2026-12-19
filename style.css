@@ -168,6 +168,8 @@ td:nth-child(3) {
 
 .book-delete-dialog {
   position: absolute;
+  top: 0;
+  right: 8rem;
 }
 
 .book-add-btn,
@@ -202,6 +204,20 @@ td:nth-child(3) {
 
 .book-add-btn:focus-visible {
   outline: none;
+}
+
+.book-del-btn:hover:not(:disabled) {
+  background-color: oklch(from var(--rust-red-clr) l c h / 70%);
+}
+
+.book-del-btn:active:not(:disabled) {
+  background-color: oklch(from var(--rust-red-clr) l c h / 90%);
+}
+
+.book-del-btn:disabled {
+  background-color: oklch(0.8853 0 0);
+  color: oklch(0.5103 0 0);
+  opacity: 0.6;
 }
 
 .book-read-row {
