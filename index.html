@@ -47,6 +47,17 @@
           >
             Add Book
           </button>
+          <div class="book-delete-dialog">
+            <button
+              type="button"
+              command="show-modal"
+              commandfor="book-del"
+              class="book-del-btn"
+              disabled
+            >
+              Del
+            </button>
+          </div>
         </div>
         <dialog id="book-add">
           <form action="#" method="get" class="add-book-form">
@@ -104,16 +115,6 @@
           </form>
           <p>(* are required.)</p>
         </dialog>
-        <div class="book-delete-dialog">
-          <button
-            type="button"
-            command="show-modal"
-            commandfor="book-del"
-            class="book-del-btn"
-          >
-            Del
-          </button>
-        </div>
         <dialog id="book-del">
           <p>Delete</p>
           <p>Are you sure you want to delete?</p>
