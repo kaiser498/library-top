@@ -32,7 +32,7 @@ function addBookToLibrary(title, author, pages, readStatus, uniqueId) {
 }
 
 const addBookForm = document.querySelector(".add-book-form");
-const dialog = document.querySelector("dialog");
+const bookAddDialog = document.querySelector("#book-add");
 const table = document.querySelector("table");
 const tBody = document.querySelector("tbody");
 
@@ -69,7 +69,7 @@ addBookForm.addEventListener("submit", (event) => {
 
   updateTable();
 
-  dialog.close();
+  bookAddDialog.close();
   bookTitle.value = "";
   bookAuthor.value = "";
   bookPage.value = "";
@@ -208,3 +208,17 @@ selectOneBookNodeList.forEach((checkBox) => {
   });
 });
 
+const bookDelBtn = document.querySelector(".book-delete-button");
+
+bookDelBtn.addEventListener("click", () => {
+  const getSelectedCheckbox = [...selectOneBookNodeList].filter(
+    (checkBox) => checkBox.checked == true,
+  );
+
+  const getSelectedBookId = getSelectedCheckbox.map(
+    (selectedBook) =>
+      selectedBook.closest("td").closest("tr").querySelector("button").id,
+  );
+
+  console.log(getSelectedBookId);
+});
