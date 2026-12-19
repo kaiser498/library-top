@@ -195,6 +195,7 @@ td:nth-child(3) {
 .book-add-btn:focus-visible {
   background-color: oklch(from var(--true-green-clr) l c h / 60%);
   color: oklch(from var(--white-clr) l c h / 80%);
+  outline: none;
 }
 
 .book-add-btn:active {
@@ -202,12 +203,10 @@ td:nth-child(3) {
   color: oklch(from var(--white-clr) l c h / 60%);
 }
 
-.book-add-btn:focus-visible {
+.book-del-btn:hover:not(:disabled),
+.book-del-btn:focus-visible:not(:disabled) {
+  background-color: oklch(from var(--rust-red-clr) l c h / 60%);
   outline: none;
-}
-
-.book-del-btn:hover:not(:disabled) {
-  background-color: oklch(from var(--rust-red-clr) l c h / 70%);
 }
 
 .book-del-btn:active:not(:disabled) {
