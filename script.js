@@ -32,7 +32,7 @@ function addBookToLibrary(title, author, pages, readStatus, uniqueId) {
 }
 
 const addBookForm = document.querySelector(".add-book-form");
-const bookAddDialog = document.querySelector("#book-add");
+const bookAddDialogBtn = document.querySelector("#book-add");
 const table = document.querySelector("table");
 const tBody = document.querySelector("tbody");
 
@@ -69,7 +69,7 @@ addBookForm.addEventListener("submit", (event) => {
 
   updateTable();
 
-  bookAddDialog.close();
+  bookAddDialogBtn.close();
   bookTitle.value = "";
   bookAuthor.value = "";
   bookPage.value = "";
@@ -209,6 +209,7 @@ selectOneBookNodeList.forEach((checkBox) => {
 });
 
 const bookDelBtn = document.querySelector(".book-delete-button");
+const bookDelDialog = document.querySelector("#book-del");
 
 bookDelBtn.addEventListener("click", () => {
   const getSelectedCheckbox = [...selectOneBookNodeList].filter(
@@ -220,5 +221,17 @@ bookDelBtn.addEventListener("click", () => {
       selectedBook.closest("td").closest("tr").querySelector("button").id,
   );
 
-  console.log(getSelectedBookId);
+  getSelectedBookId.forEach((id) => {
+    const indexToDelete = myLibrary.findIndex(
+      (book) => book.uniqueId == id,
+    );
+
+    if (typeof indexToDelete === "number" && indexToDelete >= 0) {
+      myLibrary.splice(indexToDelete, 1);
+    }
+  });
+
+  updateTable();
+
+  bookDelDialog.close();
 });
