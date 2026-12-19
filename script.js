@@ -174,3 +174,17 @@ selectAllCheckBox.addEventListener("click", () => {
     });
   }
 });
+
+selectOneBookNodeList.forEach((checkbox) => {
+  checkbox.addEventListener("click", () => {
+    if (
+      [...selectOneBookNodeList].every(
+        (checkbox) => checkbox.checked == true,
+      )
+    ) {
+      selectAllCheckBox.checked = true;
+    } else {
+      selectAllCheckBox.checked = false;
+    }
+  });
+});
