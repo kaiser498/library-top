@@ -87,6 +87,13 @@ function updateTable() {
     const tDataPages = document.createElement("td");
     const tDataStatus = document.createElement("td");
 
+    const tDataCheckBox = document.createElement("td");
+    const checkBox = document.createElement("input");
+    checkBox.type = "checkbox";
+    checkBox.name = "select_one_book";
+    checkBox.classList.toggle("select-one-book");
+    tDataCheckBox.append(checkBox);
+
     const toggleReadStatusBtn = document.createElement("button");
     toggleReadStatusBtn.setAttribute("type", "button");
     toggleReadStatusBtn.id = book.uniqueId;
@@ -101,6 +108,7 @@ function updateTable() {
     tDataStatus.append(toggleReadStatusBtn);
 
     tableRow.append(
+      tDataCheckBox,
       tDataSN,
       tDataTitle,
       tDataAuthor,
