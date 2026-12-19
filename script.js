@@ -158,3 +158,19 @@ addBookToLibrary(
 );
 
 updateTable();
+
+const selectAllCheckBox = document.querySelector("#select-all");
+const selectOneBookNodeList =
+  document.querySelectorAll(".select-one-book");
+
+selectAllCheckBox.addEventListener("click", () => {
+  if (selectAllCheckBox.checked == true) {
+    selectOneBookNodeList.forEach((checkbox) => {
+      checkbox.checked = true;
+    });
+  } else if (selectAllCheckBox.checked == false) {
+    selectOneBookNodeList.forEach((checkbox) => {
+      checkbox.checked = false;
+    });
+  }
+});
