@@ -162,19 +162,19 @@ updateTable();
 const selectAllCheckBox = document.querySelector("#select-all");
 const selectOneBookNodeList =
   document.querySelectorAll(".select-one-book");
-const bookDelBtn = document.querySelector(".book-del-btn");
+const bookDelDialogBtn = document.querySelector(".book-del-btn");
 
 selectAllCheckBox.addEventListener("click", () => {
   if (selectAllCheckBox.checked == true) {
     selectOneBookNodeList.forEach((checkBox) => {
       checkBox.checked = true;
     });
-    bookDelBtn.disabled = false;
+    bookDelDialogBtn.disabled = false;
   } else if (selectAllCheckBox.checked == false) {
     selectOneBookNodeList.forEach((checkBox) => {
       checkBox.checked = false;
     });
-    bookDelBtn.disabled = true;
+    bookDelDialogBtn.disabled = true;
   }
 });
 
@@ -195,7 +195,7 @@ selectOneBookNodeList.forEach((checkBox) => {
         (checkBox) => checkBox.checked == true,
       )
     ) {
-      bookDelBtn.disabled = false;
+      bookDelDialogBtn.disabled = false;
     }
 
     if (
@@ -203,7 +203,8 @@ selectOneBookNodeList.forEach((checkBox) => {
         (checkBox) => checkBox.checked == false,
       )
     ) {
-      bookDelBtn.disabled = true;
+      bookDelDialogBtn.disabled = true;
     }
   });
 });
+
