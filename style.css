@@ -44,6 +44,7 @@
   --green-grey-clr: oklch(0.5671 0.0504 131.26);
   --rust-red-clr: oklch(0.5459 0.179 35.48);
   --dark-teal-clr: oklch(0.3199 0.0504 186.87);
+  --light-grey-clr: oklch(0.8853 0 0);
 }
 
 html {
@@ -214,7 +215,7 @@ td:nth-child(3) {
 }
 
 .book-del-btn:disabled {
-  background-color: oklch(0.8853 0 0);
+  background-color: var(--light-grey-clr);
   color: oklch(0.5103 0 0);
   opacity: 0.6;
 }
@@ -280,6 +281,41 @@ td:nth-child(3) {
   border-bottom: 0.1rem solid var(--table-border-clr);
   padding: 0.5rem 0;
   margin: 1rem 0;
+}
+
+#book-del > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0.5rem;
+}
+
+#book-del > div > button {
+  padding: 0.4rem 2rem;
+  border-radius: 0.5rem;
+  border: none;
+  outline: none;
+  font-weight: 900;
+}
+
+#book-del > div > button:first-of-type {
+  background-color: var(--light-grey-clr);
+  opacity: 0.6;
+}
+
+#book-del > div > button:last-of-type {
+  background-color: var(--rust-red-clr);
+  opacity: 0.7;
+}
+
+#book-del > div > button:first-of-type:hover,
+#book-del > div > button:last-of-type:hover {
+  outline: 0.1rem solid oklch(from var(--black-clr) l c h / 50%);
+  opacity: 0.8;
+}
+
+#book-del > div > button:first-of-type:active,
+#book-del > div > button:last-of-type:active {
+  opacity: 1;
 }
 
 .add-book-form {
