@@ -166,6 +166,12 @@ td:nth-child(3) {
   right: 15vw;
 }
 
+.book-delete-dialog{
+  position:absolute;
+  top: 1rem;
+  right: 25vw;
+}
+
 .book-add-btn {
   appearance: none;
   border: 0.1rem solid var(--table-border-clr);
