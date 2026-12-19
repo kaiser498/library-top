@@ -166,21 +166,27 @@ td:nth-child(3) {
   right: 15vw;
 }
 
-.book-delete-dialog{
-  position:absolute;
-  top: 1rem;
-  right: 25vw;
+.book-delete-dialog {
+  position: absolute;
 }
 
-.book-add-btn {
+.book-add-btn,
+.book-del-btn {
   appearance: none;
   border: 0.1rem solid var(--table-border-clr);
   padding: 0.2rem 1rem;
   border-radius: 0.5rem;
   font-size: 0.9rem;
-  background-color: oklch(from var(--true-green-clr) l c h / 40%);
   color: var(--white-clr);
   font-weight: 900;
+}
+
+.book-add-btn {
+  background-color: oklch(from var(--true-green-clr) l c h / 40%);
+}
+
+.book-del-btn {
+  background-color: oklch(from var(--rust-red-clr) l c h / 50%);
 }
 
 .book-add-btn:hover,
