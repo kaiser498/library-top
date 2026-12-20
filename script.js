@@ -175,3 +175,26 @@ addGlobalEventListener(
   table,
 );
 
+const bookDelDialogBtn = document.querySelector(".book-del-btn");
+
+addGlobalEventListener(
+  "click",
+  "#select-all",
+  (e) => {
+    const targetElement = e.target;
+    const selectOneBookNodeList =
+      document.querySelectorAll(".select-one-book");
+    if (targetElement.checked == true) {
+      selectOneBookNodeList.forEach((checkBox) => {
+        checkBox.checked = true;
+      });
+      bookDelDialogBtn.disabled = false;
+    } else if (targetElement.checked == false) {
+      selectOneBookNodeList.forEach((checkBox) => {
+        checkBox.checked = false;
+      });
+      bookDelDialogBtn.disabled = true;
+    }
+  },
+  table,
+);
