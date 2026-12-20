@@ -239,4 +239,6 @@ bookDelBtn.addEventListener("click", () => {
   updateTable();
 
   bookDelDialog.close();
+
+  selectAllCheckBox.checked = false;
 });
