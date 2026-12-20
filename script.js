@@ -199,6 +199,8 @@ addGlobalEventListener(
   table,
 );
 
+const selectAllBox = document.querySelector("#select-all");
+
 table.addEventListener("click", (e) => {
   if (e.target.closest(".select-one-book")) {
     // console.log(
@@ -206,7 +208,6 @@ table.addEventListener("click", (e) => {
     // );
     const checkBoxNodeList =
       document.querySelectorAll(".select-one-book");
-    const selectAllBox = document.querySelector("#select-all");
     if ([...checkBoxNodeList].every((box) => box.checked == true)) {
       selectAllBox.checked = true;
     } else {
@@ -221,4 +222,39 @@ table.addEventListener("click", (e) => {
       bookDelDialogBtn.disabled = false;
     }
   }
+});
+
+const bookDelBtn = document.querySelector(".book-delete-button");
+const bookDelDialog = document.querySelector("#book-del");
+
+bookDelBtn.addEventListener("click", () => {
+  const getCheckbox = document.querySelectorAll(".select-one-book");
+  const getCheckedBox = [...getCheckbox].filter(
+    (checkBox) => checkBox.checked == true,
+  );
+
+  const getSelectedBookId = getCheckedBox.map(
+    (selectedBook) =>
+      selectedBook.closest("td").closest("tr").querySelector("button").id,
+  );
+
+  getSelectedBookId.forEach((id) => {
+    const indexToDelete = myLibrary.findIndex(
+      (book) => book.uniqueId == id,
+    );
+
+    if (typeof indexToDelete === "number" && indexToDelete >= 0) {
+      myLibrary.splice(indexToDelete, 1);
+    }
+  });
+
+  bookDelDialogBtn.disabled = true;
+
+  updateTable();
+
+  bookDelDialog.close();
+
+  selectAllBox.checked = false;
+
+  bookDelDialogBtn.disabled = true;
 });
