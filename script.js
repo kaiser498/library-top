@@ -217,11 +217,7 @@ bookDelBtn.addEventListener("click", () => {
     (checkBox) => checkBox.checked == true,
   );
 
-  const getSelectedCheckbox = getCheckedBox.filter(
-    (checkBox) => checkBox.checked == true,
-  );
-
-  const getSelectedBookId = getSelectedCheckbox.map(
+  const getSelectedBookId = getCheckedBox.map(
     (selectedBook) =>
       selectedBook.closest("td").closest("tr").querySelector("button").id,
   );
@@ -241,4 +237,6 @@ bookDelBtn.addEventListener("click", () => {
   bookDelDialog.close();
 
   selectAllCheckBox.checked = false;
+
+  bookDelDialogBtn.disabled = true;
 });
