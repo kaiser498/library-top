@@ -454,3 +454,40 @@ table {
   border-top: none;
   border-bottom: none;
 }
+
+#select-all,
+.select-one-book {
+  appearance: none;
+  border: 0.1rem solid oklch(from var(--green-grey-clr) l c h / 50%);
+  border-radius: 0.3rem;
+}
+
+#select-all {
+  height: 0.8rem;
+  width: 0.8rem;
+}
+
+.select-one-book {
+  height: 0.7rem;
+  width: 0.7rem;
+}
+
+#select-all:hover,
+.select-one-book:hover {
+  outline: 2px dashed oklch(from var(--green-grey-clr) l c h / 50%);
+  outline-offset: 2px;
+  background-color: oklch(from var(--green-grey-clr) l c h / 20%);
+}
+
+#select-all:focus,
+.select-one-book:focus {
+  outline: 2px dashed oklch(from var(--green-grey-clr) l c h / 50%);
+  outline-offset: 2px;
+}
+
+#select-all:checked,
+.select-one-book:checked {
+  outline: 2px dashed oklch(from var(--green-grey-clr) l c h / 50%);
+  outline-offset: 2px;
+  background-color: oklch(from var(--green-grey-clr) l c h / 50%);
+}
