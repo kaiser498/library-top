@@ -160,18 +160,20 @@ function addGlobalEventListener(
   });
 }
 
-table.addEventListener("click", (event) => {
-  const targetElement = event.target.closest(".read-status-button");
-
-  if (targetElement) {
+addGlobalEventListener(
+  "click",
+  ".read-status-button",
+  (e) => {
+    const targetElement = e.target;
     const getUniqueId = targetElement.id;
     const indexToChange = myLibrary.findIndex(
       (book) => book.uniqueId == getUniqueId,
     );
     myLibrary[indexToChange].changeReadStatus();
     updateTable();
-  }
-});
+  },
+  table,
+);
 
 const selectAllCheckBox = document.querySelector("#select-all");
 const selectOneBookNodeList =
