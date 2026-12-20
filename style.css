@@ -441,3 +441,16 @@ input[type="radio"]:checked::before {
   font-size: 1.2rem;
   font-weight: 600;
 }
+
+th:nth-child(1),
+td:nth-child(1) {
+  border: none;
+  background-color: var(--main-bg-clr);
+  padding-right: 1rem;
+}
+
+table {
+  border-left: none;
+  border-top: none;
+  border-bottom: none;
+}
