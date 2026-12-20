@@ -147,6 +147,19 @@ addBookToLibrary(
 
 updateTable();
 
+function addGlobalEventListener(
+  type,
+  selector,
+  callback,
+  parent = document,
+) {
+  parent.addEventListener(type, (e) => {
+    if (e.target.closest(selector)) {
+      callback(e);
+    }
+  });
+}
+
 table.addEventListener("click", (event) => {
   const targetElement = event.target.closest(".read-status-button");
 
