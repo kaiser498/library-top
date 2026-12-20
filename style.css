@@ -156,6 +156,17 @@ td:nth-child(4) {
   padding: 0 1rem;
 }
 
+td:empty {
+  background: linear-gradient(
+      to bottom,
+      transparent 45%,
+      currentColor 46%,
+      currentColor 50%,
+      transparent 51%
+    )
+    no-repeat center / 50% 100%;
+}
+
 .collection-table {
   position: relative;
   margin-bottom: 3rem;
