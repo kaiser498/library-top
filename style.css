@@ -159,12 +159,16 @@ td:nth-child(4) {
 td:empty {
   background: linear-gradient(
       to bottom,
-      transparent 45%,
-      currentColor 46%,
+      transparent 42%,
+      currentColor 43%,
       currentColor 50%,
       transparent 51%
     )
-    no-repeat center / 50% 100%;
+    no-repeat var(--test, center / 40% 100%);
+}
+
+td:nth-child(4) {
+  --test: 1rem center / 60% 100%;
 }
 
 .collection-table {
