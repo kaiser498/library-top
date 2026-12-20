@@ -198,3 +198,27 @@ addGlobalEventListener(
   },
   table,
 );
+
+table.addEventListener("click", (e) => {
+  if (e.target.closest(".select-one-book")) {
+    // console.log(
+    //   e.target.closest("tr").cells[5].querySelector("button").id,
+    // );
+    const checkBoxNodeList =
+      document.querySelectorAll(".select-one-book");
+    const selectAllBox = document.querySelector("#select-all");
+    if ([...checkBoxNodeList].every((box) => box.checked == true)) {
+      selectAllBox.checked = true;
+    } else {
+      selectAllBox.checked = false;
+    }
+
+    if ([...checkBoxNodeList].every((box) => box.checked == false)) {
+      bookDelDialogBtn.disabled = true;
+    } else if (
+      [...checkBoxNodeList].filter((box) => box.checked == true)
+    ) {
+      bookDelDialogBtn.disabled = false;
+    }
+  }
+});
