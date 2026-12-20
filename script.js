@@ -127,18 +127,6 @@ function updateTable() {
     tBody.append(tableRow);
     table.append(tBody);
   });
-
-  const readStatusBtns = document.querySelectorAll(".read-status-button");
-  readStatusBtns.forEach((readStatusBtn) => {
-    readStatusBtn.addEventListener("click", () => {
-      const getUniqueId = readStatusBtn.id;
-      const indexToChange = myLibrary.findIndex(
-        (book) => book.uniqueId == getUniqueId,
-      );
-      myLibrary[indexToChange].changeReadStatus();
-      updateTable();
-    });
-  });
 }
 
 addBookToLibrary(
@@ -158,6 +146,19 @@ addBookToLibrary(
 );
 
 updateTable();
+
+table.addEventListener("click", (event) => {
+  const targetElement = event.target.closest(".read-status-button");
+
+  if (targetElement) {
+    const getUniqueId = targetElement.id;
+    const indexToChange = myLibrary.findIndex(
+      (book) => book.uniqueId == getUniqueId,
+    );
+    myLibrary[indexToChange].changeReadStatus();
+    updateTable();
+  }
+});
 
 const selectAllCheckBox = document.querySelector("#select-all");
 const selectOneBookNodeList =
@@ -238,5 +239,5 @@ bookDelBtn.addEventListener("click", () => {
 
   selectAllCheckBox.checked = false;
 
-  bookDelDialogBtn.disabled = true;
+  // bookDelDialogBtn.disabled = true;
 });
