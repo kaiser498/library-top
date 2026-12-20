@@ -91,7 +91,7 @@ function updateTable() {
     const checkBox = document.createElement("input");
     checkBox.type = "checkbox";
     checkBox.name = "select_one_book";
-    checkBox.title = "Select to delete book."
+    checkBox.title = "Select to delete book.";
     checkBox.classList.toggle("select-one-book");
     tDataCheckBox.append(checkBox);
 
@@ -133,7 +133,7 @@ function updateTable() {
 addBookToLibrary(
   "Common Sense",
   "Thomas Paine",
-  128,
+  47,
   "Read",
   crypto.randomUUID(),
 );
@@ -143,6 +143,16 @@ addBookToLibrary(
   "J. K. Rowling",
   309,
   "Not Read",
+  crypto.randomUUID(),
+);
+
+addBookToLibrary("The Bible", "", 1200, "Not Read", crypto.randomUUID());
+
+addBookToLibrary(
+  "Mero Pyaro Okhaldhunga",
+  "Yugakavi Siddhicharan Shrestha",
+  "",
+  "Read",
   crypto.randomUUID(),
 );
 
