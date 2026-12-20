@@ -212,7 +212,12 @@ const bookDelBtn = document.querySelector(".book-delete-button");
 const bookDelDialog = document.querySelector("#book-del");
 
 bookDelBtn.addEventListener("click", () => {
-  const getSelectedCheckbox = [...selectOneBookNodeList].filter(
+  const getCheckbox = document.querySelectorAll(".select-one-book");
+  const getCheckedBox = [...getCheckbox].filter(
+    (checkBox) => checkBox.checked == true,
+  );
+
+  const getSelectedCheckbox = getCheckedBox.filter(
     (checkBox) => checkBox.checked == true,
   );
 
