@@ -91,6 +91,7 @@ function updateTable() {
     const checkBox = document.createElement("input");
     checkBox.type = "checkbox";
     checkBox.name = "select_one_book";
+    checkBox.title = "Select to delete book."
     checkBox.classList.toggle("select-one-book");
     tDataCheckBox.append(checkBox);
 
